@@ -61,13 +61,24 @@
         "phpstan": "phpstan --memory-limit=1G"
     },
     "config": {
+        "policy": {
+            "advisories": {
+                "ignore": {
+                    "tecnickcom/tcpdf": {
+                        "on-audit": false,
+                        "reason": "Required by craftcms/commerce"
+                    }
+                }
+            }
+        },
         "sort-packages": true,
         "platform": {
             "php": "8.2"
         },
         "allow-plugins": {
-            "yiisoft/yii2-composer": true,
-            "craftcms/plugin-installer": true
+            "craftcms/plugin-installer": true,
+            "php-http/discovery": false,
+            "yiisoft/yii2-composer": true
         }
     }
 }
