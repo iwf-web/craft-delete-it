@@ -4,6 +4,7 @@
 * @stefanfriedrich @iwf-web/developers-cms
 
 # What Dependabot updates: the bot in @iwf-web/CI approves those pull requests, and its approval has to count.
-/.github/workflows/ @stefanfriedrich @iwf-web/developers-cms @iwf-web/CI
-/.devcontainer/ @stefanfriedrich @iwf-web/developers-cms @iwf-web/CI
-/composer.json @stefanfriedrich @iwf-web/developers-cms @iwf-web/CI
+# Only the bot owns them, so an update merged automatically asks no person; one that waits asks the `*` owner.
+/.github/workflows/ @iwf-web/CI
+/.devcontainer/ @iwf-web/CI
+/composer.json @iwf-web/CI
