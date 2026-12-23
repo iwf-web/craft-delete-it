@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels its outdated run; every push to a branch runs on its own.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   # Runs through the Composer scripts (composer.json "scripts"). Each check streams
   # into the job summary and uses continue-on-error so one failure never skips the
@@ -24,6 +29,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+
+      - name: Add the shared scripts
+        uses: iwf-web/.github/actions/scripts@main
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -47,22 +55,22 @@ jobs:
       - name: Validate composer.json
         id: validate
         continue-on-error: true
-        run: bash .github/scripts/summarize-step.sh "composer validate" composer validate --strict --no-plugins
+        run: summarize-step.sh "composer validate" composer validate --strict --no-plugins
 
       - name: PHP-CS-Fixer (code style)
         id: cs-fixer
         continue-on-error: true
-        run: bash .github/scripts/summarize-step.sh "PHP-CS-Fixer" composer cs
+        run: summarize-step.sh "PHP-CS-Fixer" composer cs
 
       #- name: ECS (Craft coding standard)
       #  id: ecs
       #  continue-on-error: true
-      #  run: bash .github/scripts/summarize-step.sh "ECS" composer check-cs
+      #  run: summarize-step.sh "ECS" composer check-cs
 
       - name: PHPStan (static analysis)
         id: phpstan
         continue-on-error: true
-        run: bash .github/scripts/summarize-step.sh "PHPStan" composer phpstan
+        run: summarize-step.sh "PHPStan" composer phpstan
 
       - name: Fail if any check failed
         if: always()
